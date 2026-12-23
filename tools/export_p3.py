@@ -4,7 +4,7 @@ sys.path.insert(0,'.')
 from oracle import *
 o=Oracle(sys.argv[1],3); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
 I=lambda a:struct.unpack('<i',R(a,4))[0]; U=lambda a:struct.unpack('<I',R(a,4))[0]; F=lambda a:struct.unpack('<f',R(a,4))[0]; D=lambda a:struct.unpack('<d',R(a,8))[0]
-out='../site/assets/p3/'; os.makedirs(out,exist_ok=True); T='/tmp/p3test/'; os.makedirs(T,exist_ok=True)
+out='../site/assets/p3/'; os.makedirs(out,exist_ok=True); T=os.path.expanduser('~/tmp/claude/p3test/'); os.makedirs(T,exist_ok=True)
 tb=U(0x4670)
 for n,d in (('grid.f32',R(0x4c84,26*41*12)),('tex.bin',R(tb,65536)),('shade.bin',R(tb+0x10000,65536)),('keysA.f32',R(0x17d90,15000)),('keysB.f32',R(0x3305c,1920)),('keysF.f32',R(0x1b828,15000)),
             ('ease.i32',R(0x31f24,512)),('palA.bin',R(0x32744,768)),('palB.bin',R(0x32a44,768)),('palC.bin',R(0x32d44,768)),('overlay.bin',R(U(0x31bf1),64000)),

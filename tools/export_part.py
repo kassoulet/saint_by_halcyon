@@ -6,7 +6,7 @@ from oracle import *
 name,snap,part,cfg=sys.argv[1],sys.argv[2],int(sys.argv[3]),json.loads(sys.argv[4]); H=lambda x:int(x,16) if isinstance(x,str) else x
 o=Oracle(snap,part); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
 I=lambda a:struct.unpack('<i',R(a,4))[0]; U=lambda a:struct.unpack('<I',R(a,4))[0]; F=lambda a:struct.unpack('<f',R(a,4))[0]; D=lambda a:struct.unpack('<d',R(a,8))[0]
-out=f'../site/assets/{name}/'; os.makedirs(out,exist_ok=True); T=f'/tmp/{name}test/'; os.makedirs(T,exist_ok=True)
+out=f'../site/assets/{name}/'; os.makedirs(out,exist_ok=True); T=os.path.expanduser(f'~/tmp/claude/{name}test/'); os.makedirs(T,exist_ok=True)
 tb=U(0x4670)
 files=[('tex.bin',R(tb,65536)),('shade.bin',R(tb+0x10000,65536)),('filter.bin',R(U(0x48bc),16384)),('sprites.bin',R(0x3d0000,0x20000)),('sprite_tbl.bin',R(0x4558,256)+R(0x4458,256)),
        ('palA.bin',R(H(cfg['palA']),768)),('palB.bin',R(H(cfg['palB']),768))]

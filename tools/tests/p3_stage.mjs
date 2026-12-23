@@ -1,5 +1,5 @@
 import fs from 'fs'; import { P3 } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/parts/p3.js';
-const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/p3/', T='/tmp/p3test/';
+const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/p3/', T=process.env.HOME + '/tmp/claude/p3test/';
 const b=n=>new Uint8Array(fs.readFileSync(A+n)), f=n=>new Float32Array(b(n).slice().buffer), i=n=>new Int32Array(b(n).slice().buffer), j=n=>JSON.parse(fs.readFileSync(A+n));
 const a={grid:f('grid.f32'),keysA:f('keysA.f32'),keysB:f('keysB.f32'),keysF:f('keysF.f32'),tex:b('tex.bin'),shade:b('shade.bin'),ease:i('ease.i32'),palA:b('palA.bin'),palB:b('palB.bin'),overlay:b('overlay.bin'),filter:b('filter.bin'),sprites:b('sprites.bin'),sprTbl:b('sprite_tbl.bin'),meta:j('objects.json'),consts:j('consts.json')};
 a.m0v=f('obj0_v.f32');a.m0fi=i('obj0_fi.i32');a.m0fn=f('obj0_fn.f32');a.lines=[1,2,3].map(k=>({v:f(`obj${k}_v.f32`),l:i(`obj${k}_l.i32`)}));
@@ -10,7 +10,7 @@ const out=new Uint8Array(64000),pal=new Uint8Array(768);
 p.render(out,pal,s.order,0);
 const ref=fs.readFileSync(T+'stage_all.bin'); let d=0; const mask=new Uint8Array(64000); for(let q=0;q<64000;q++) if(out[q]!==ref[q]){d++;mask[q]=1;}
 console.log('stage_all diff',d,'/64000  order',s.order,'sel',s.sel,'ptr',s.ptr);
-fs.writeFileSync('/tmp/p3_js.raw',out); fs.writeFileSync('/tmp/p3_mask.raw',mask);
+fs.writeFileSync(process.env.HOME + '/tmp/claude/p3_js.raw',out); fs.writeFileSync(process.env.HOME + '/tmp/claude/p3_mask.raw',mask);
 import { spline, lookAt } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/camera.js';
 import { renderTunnel } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/tunnel.js';
 const keys=S.sel?a.keysB:a.keysA, sp=S.sel?S.B:S.A; const ch=spline(keys,{...sp}), L=lookAt(ch);

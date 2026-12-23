@@ -1,5 +1,5 @@
 import fs from 'fs'; import { cullObjects, processObject, sortList, meshNormals, clipPoly, texTri } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/mesh.js';
-const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/p2/', T='/tmp/p2test/';
+const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/p2/', T=process.env.HOME + '/tmp/claude/p2test/';
 const b=n=>new Uint8Array(fs.readFileSync(A+n)); const tex=b('tex.bin'),shade=b('shade.bin');
 const s=JSON.parse(fs.readFileSync(T+'state.json')), O=JSON.parse(fs.readFileSync(A+'objects.json'));
 const out=new Uint8Array(fs.readFileSync(T+'stage_tunnel.bin'));
@@ -16,7 +16,7 @@ for(const it of sortList(list)){ const P=[it.a,it.b,it.c]; const clipped=P.some(
 const ref=fs.readFileSync(T+'stage_all.bin'), t0=fs.readFileSync(T+'stage_tunnel.bin');
 let changed=0,same=0,diff=0; for(let i=0;i<64000;i++){ if(ref[i]!==t0[i]){changed++; if(out[i]===ref[i]) same++;} if(out[i]!==ref[i]) diff++; }
 console.log('oracle star pixels',changed,'matched',same,'total diff vs oracle',diff);
-fs.writeFileSync('/tmp/star_js.raw',out);
+fs.writeFileSync(process.env.HOME + '/tmp/claude/star_js.raw',out);
 // vertex-level compare
 const dv=s.obj0.verts; let maxE=0,cnt=0,worst=null; const used=new Set(); for(const it of list) for(const v of [it.a,it.b,it.c]) used.add(v);
 const idx=new Map(o.verts.map((m,i)=>[m,i]));

@@ -1,8 +1,9 @@
 """Export P1 crystal objects (static geometry generated at load time + initial rotation) and a per-frame validation dump."""
+import os
 import sys, struct, json
 sys.path.insert(0,'.')
 from oracle import *
-o=Oracle('/tmp/guest_100.bin',1); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
+o=Oracle(os.path.expanduser('~/tmp/claude/guest_100.bin'),1); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
 I=lambda a:struct.unpack('<i',R(a,4))[0]; U=lambda a:struct.unpack('<I',R(a,4))[0]; F=lambda a:struct.unpack('<f',R(a,4))[0]
 N=I(0x17210); NT=741; objs=[]
 def wrap(x): return (x+2**31)%2**32-2**31
@@ -36,6 +37,6 @@ def pre():
     st['pos']=[F(0x4c1c),F(0x4c20),F(0x4c24)]; st['M']=[struct.unpack('<d',R(a,8))[0] for a in (0x15be0,0x15be8,0x15bf0,0x15c00,0x15c08,0x15c10,0x15c20,0x15c28,0x15c30)]
     st['warp']=hex(o.u32(0x4c00)); st['k']={hex(a):struct.unpack('<d',R(a,8))[0] for a in (0x7ed0,0x7ed8,0x7ee0,0x7ee8)}; grab('tunnel')
 o.run_to(0x2d7d4,{0x2cff9:pre,0x2d1e7:mkdump})
-json.dump(dump,open('/tmp/p1test/objs_dump.json','w')); print('list',len(dump['list']))
+json.dump(dump,open(os.path.expanduser('~/tmp/claude/p1test/objs_dump.json'),'w')); print('list',len(dump['list']))
 grab('crystals')
-open('/tmp/p1test/stage_tunnel.bin','wb').write(snap['tunnel']); open('/tmp/p1test/stage_all.bin','wb').write(snap['crystals']); json.dump(st,open('/tmp/p1test/state2.json','w'))
+open(os.path.expanduser('~/tmp/claude/p1test/stage_tunnel.bin'),'wb').write(snap['tunnel']); open(os.path.expanduser('~/tmp/claude/p1test/stage_all.bin'),'wb').write(snap['crystals']); json.dump(st,open(os.path.expanduser('~/tmp/claude/p1test/state2.json'),'w'))

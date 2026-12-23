@@ -1,4 +1,5 @@
 # Emulate the real-mode unpacker stub of SAINT.EXE under Unicorn, logging interrupts.
+import os
 import sys, struct
 from unicorn import *
 from unicorn.x86_const import *
@@ -62,7 +63,7 @@ def dos(uc):
     if ah==0x09:
         a=ds*16+dx; t=b''
         while mu.mem_read(a,1)[0]!=0x24: t+=bytes(mu.mem_read(a,1)); a+=1
-        print('PRINT',t); open('/tmp/seg11cc.bin','wb').write(bytes(mu.mem_read(0x11cc0,0x2000))); raise SystemExit
+        print('PRINT',t); open(os.path.expanduser('~/tmp/claude/seg11cc.bin'),'wb').write(bytes(mu.mem_read(0x11cc0,0x2000))); raise SystemExit
     if ah==0x4c: print('EXIT',ax&255); raise SystemExit
     return False
 def log(uc,n):
@@ -74,8 +75,8 @@ try:
     mu.emu_start((SEG+hdr[11])*16+hdr[10], 0, count=int(sys.argv[1]) if len(sys.argv)>1 else 3000000)
 except UcError as e:
     print('ERR', e)
-open('/tmp/seg11cc.bin','wb').write(bytes(mu.mem_read(0x11cc0,0x2000)))
-open('/tmp/mem.bin','wb').write(bytes(mu.mem_read(0,0x2000000)))
+open(os.path.expanduser('~/tmp/claude/seg11cc.bin'),'wb').write(bytes(mu.mem_read(0x11cc0,0x2000)))
+open(os.path.expanduser('~/tmp/claude/mem.bin'),'wb').write(bytes(mu.mem_read(0,0x2000000)))
 print('CS:IP', hex(mu.reg_read(UC_X86_REG_CS)), hex(mu.reg_read(UC_X86_REG_IP)))
 g=mu.reg_read(UC_X86_REG_GDTR); print('GDTR',[hex(x) for x in g])
 for i in range(0,min(g[2]+1,0x80),8):

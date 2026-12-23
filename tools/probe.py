@@ -1,10 +1,10 @@
-"""Sample demo state variables from DOSBox-X guest RAM while it runs: probe.py <seconds> <step> -> /tmp/probe.csv"""
+"""Sample demo state variables from DOSBox-X guest RAM while it runs: probe.py <seconds> <step> -> ~/tmp/claude/probe.csv"""
 import os, subprocess, sys, time, re, struct
 os.environ["SDL_AUDIODRIVER"]="dummy"
 D=':%d'%(100+os.getpid()%800)
-env=dict(os.environ, LD_LIBRARY_PATH='/tmp/dbx/root/usr/lib/x86_64-linux-gnu', DISPLAY=D)
+env=dict(os.environ, LD_LIBRARY_PATH=os.path.expanduser('~/tmp/claude/dbx/root/usr/lib/x86_64-linux-gnu'), DISPLAY=D)
 xv=subprocess.Popen(['Xvfb',D,'-screen','0','640x480x24'],stderr=subprocess.DEVNULL); time.sleep(1)
-p=subprocess.Popen(['/tmp/dbx/root/usr/bin/dosbox-x','-conf','dbx.conf','-fastlaunch','-nogui','-nomenu','-time-limit',str(int(float(sys.argv[1]))+30)],
+p=subprocess.Popen([os.path.expanduser('~/tmp/claude/dbx/root/usr/bin/dosbox-x'),'-conf','dbx.conf','-fastlaunch','-nogui','-nomenu','-time-limit',str(int(float(sys.argv[1]))+30)],
     env=env,cwd=os.path.dirname(os.path.abspath(__file__)),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 time.sleep(12)
 def find_ram():
@@ -24,7 +24,7 @@ base=None
 while base is None:
     base=find_ram(); time.sleep(1)
 print('base',hex(base),flush=True)
-B=0xb9c0; t0=time.time(); out=open('/tmp/probe.csv','w'); step=float(sys.argv[2])
+B=0xb9c0; t0=time.time(); out=open(os.path.expanduser('~/tmp/claude/probe.csv'),'w'); step=float(sys.argv[2])
 with open(f'/proc/{p.pid}/mem','rb') as f:
     while time.time()-t0<float(sys.argv[1]):
         f.seek(base+B+0x12bf); o=struct.unpack('<H',f.read(2))[0]

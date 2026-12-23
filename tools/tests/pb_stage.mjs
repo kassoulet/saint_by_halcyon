@@ -1,10 +1,10 @@
 import fs from 'fs'; import { PB } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/parts/pb.js';
-const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/pb/', T='/tmp/pbtest/';
+const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/pb/', T=process.env.HOME + '/tmp/claude/pbtest/';
 const b=n=>new Uint8Array(fs.readFileSync(A+n)), f=n=>new Float32Array(b(n).slice().buffer), i=n=>new Int32Array(b(n).slice().buffer);
 const a={grid:f('grid.f32'),keys:f('keys.f32'),tex:b('tex.bin'),shade:b('shade.bin'),palA:b('palA.bin'),palB:b('palB.bin'),filter:b('filter.bin'),sprites:b('sprites.bin'),sprTbl:b('sprite_tbl.bin'),meta:JSON.parse(fs.readFileSync(A+'objects.json')),lv:f('obj0_v.f32'),ll:i('obj0_l.i32'),mv:f('obj1_v.f32'),mfi:i('obj1_fi.i32'),mfn:f('obj1_fn.f32')};
 const s=JSON.parse(fs.readFileSync(T+'state.json')); const p=new PB(a); p.sp1={t:s.A.t,idx:s.A.i,count:640}; p.sp2={t:s.A.t2,idx:s.A.i2,count:640};
 const out=new Uint8Array(64000),pal=new Uint8Array(768); p.render(out,pal);
-const ref=fs.readFileSync(T+'stage_all.bin'); let d=0; const mk=new Uint8Array(64000); for(let q=0;q<64000;q++) if(out[q]!==ref[q]){d++;mk[q]=255;} console.log('B stage diff',d,'/64000'); fs.writeFileSync('/tmp/pb_js.raw',out); fs.writeFileSync('/tmp/pb_mask.raw',mk);
+const ref=fs.readFileSync(T+'stage_all.bin'); let d=0; const mk=new Uint8Array(64000); for(let q=0;q<64000;q++) if(out[q]!==ref[q]){d++;mk[q]=255;} console.log('B stage diff',d,'/64000'); fs.writeFileSync(process.env.HOME + '/tmp/claude/pb_js.raw',out); fs.writeFileSync(process.env.HOME + '/tmp/claude/pb_mask.raw',mk);
 import { renderTunnel } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/tunnel.js';
 import { spline, lookAt } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/camera.js';
 const ch=spline(a.keys,{...p.sp1}), L=lookAt(ch); const o2=new Uint8Array(64000);

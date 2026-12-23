@@ -1,7 +1,8 @@
+import os
 import sys, struct, collections
 sys.path.insert(0,'.')
 from oracle import *
-o=Oracle('/tmp/guest_100.bin',1); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
+o=Oracle(os.path.expanduser('~/tmp/claude/guest_100.bin'),1); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
 for _ in range(2): o.frame()
 cnt=collections.Counter(); rec=[]
 def h_jmp(uc,a,sz,_):

@@ -1,6 +1,6 @@
 import fs from 'fs'; import { tickP3 } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/parts/p3_tick.js';
 const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/p3/';
-const j=JSON.parse(fs.readFileSync('/tmp/p3test/ticks.json')), c=JSON.parse(fs.readFileSync(A+'consts.json')); const ease=new Int32Array(new Uint8Array(fs.readFileSync(A+'ease.i32')).buffer.slice(0));
+const j=JSON.parse(fs.readFileSync(process.env.HOME + '/tmp/claude/p3test/ticks.json')), c=JSON.parse(fs.readFileSync(A+'consts.json')); const ease=new Int32Array(new Uint8Array(fs.readFileSync(A+'ease.i32')).buffer.slice(0));
 const i0=j.init, f=Math.fround;
 const S={frame:0,palC:new Uint8Array(768),f3272c:i0.f3272c,v4694:i0.v4694,v4698:i0.v4698,pulse:i0.pulse,pulseStep:f(c.k.pulseStep),speedA:f(0.0952),speedB:f(0.0059),
  A:{t:i0.At,idx:i0.Ai,count:15000},A2:{t:i0.A2t,idx:0,count:15000},B:{t:i0.Bt,idx:i0.Bi,count:1920},a7f30:i0.a7f30,a7f34:f(c.k.a7f34),a7f38:0,a7f3c:f(c.k.a7f3c),

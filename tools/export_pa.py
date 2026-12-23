@@ -1,10 +1,10 @@
-"""Export part-A (orders 22-25) assets + validation vectors from /tmp/snaps/ord_24.bin."""
+"""Export part-A (orders 22-25) assets + validation vectors from ~/tmp/claude/snaps/ord_24.bin."""
 import sys, struct, json, os, math, array
 sys.path.insert(0,'.')
 from oracle import *
-o=Oracle(sys.argv[1] if len(sys.argv)>1 else '/tmp/snaps/ord_24.bin',4); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
+o=Oracle(sys.argv[1] if len(sys.argv)>1 else os.path.expanduser('~/tmp/claude/snaps/ord_24.bin'),4); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
 I=lambda a:struct.unpack('<i',R(a,4))[0]; U=lambda a:struct.unpack('<I',R(a,4))[0]; F=lambda a:struct.unpack('<f',R(a,4))[0]; D=lambda a:struct.unpack('<d',R(a,8))[0]
-out='../site/assets/pa/'; os.makedirs(out,exist_ok=True); T='/tmp/patest/'; os.makedirs(T,exist_ok=True)
+out='../site/assets/pa/'; os.makedirs(out,exist_ok=True); T=os.path.expanduser('~/tmp/claude/patest/'); os.makedirs(T,exist_ok=True)
 tb=U(0x4670)
 for n,d in (('tex.bin',R(tb,65536)),('shade.bin',R(tb+0x10000,65536)),('keys.f32',R(0x391c4,680)),('palA.bin',R(0x388ac,768)),('palB.bin',R(0x38bac,768)),
             ('filter.bin',R(U(0x48bc),16384)),('sprites.bin',R(0x3d0000,0x20000)),('sprite_tbl.bin',R(0x4558,256)+R(0x4458,256))): open(out+n,'wb').write(d)

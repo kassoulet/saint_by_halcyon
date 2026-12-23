@@ -2,7 +2,7 @@
 import sys, struct, os, json
 sys.path.insert(0,'.')
 from oracle import *
-snap=sys.argv[1]; nframes=int(sys.argv[2]); out='../site/assets/p1/'; os.makedirs(out,exist_ok=True); os.makedirs(os.environ.get('OUT','/tmp/p1test/'),exist_ok=True)
+snap=sys.argv[1]; nframes=int(sys.argv[2]); out='../site/assets/p1/'; os.makedirs(out,exist_ok=True); os.makedirs(os.environ.get('OUT',os.path.expanduser('~/tmp/claude/p1test/')),exist_ok=True)
 o=Oracle(snap,1); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
 for i in range(nframes): o.frame()
 # static assets
@@ -16,7 +16,7 @@ for n,a in (('palA',0x2aed4),('palB',0x2b1d4),('palC',0x2b4d4)): open(out+n+'.bi
 import os
 if os.environ.get('FORCE_WARP'): mu.mem_write(0x4c00,struct.pack('<I',int(os.environ['FORCE_WARP'],0)))
 o.run_to(0x2cff9)
-T=os.environ.get('OUT','/tmp/p1test/')
+T=os.environ.get('OUT',os.path.expanduser('~/tmp/claude/p1test/'))
 open(T+'tunnel.bin','wb').write(R(o.u32(0x466c),64000))
 f32=lambda a:struct.unpack('<f',R(a,4))[0]; f64=lambda a:struct.unpack('<d',R(a,8))[0]
 st=dict(pos=[f32(0x4c1c),f32(0x4c20),f32(0x4c24)],

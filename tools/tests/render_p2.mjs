@@ -7,4 +7,4 @@ const ot=JSON.parse(fs.readFileSync(D+'assets/audio/order_times.json')); const s
 const orderRow=t=>{let o=0,s=0;for(const [oo,tt] of st){if(tt<=t){o=oo;s=tt}else break}return [o,Math.min(63,Math.floor((t-s)/(2.5*6/135)+1e-9))]};
 const p=new P2(a), out=new Uint8Array(64000), pal=new Uint8Array(768); const START=42.667;
 for(const lt of process.argv.slice(2).map(Number)){ p.advance(Math.floor(lt*70.086),k=>orderRow(START+k/70.086)); const [o,r]=orderRow(START+lt); p.render(out,pal,o,r);
-  fs.writeFileSync(`/tmp/js_p2_${lt}.raw`,Buffer.concat([Buffer.from(pal),Buffer.from(out)])); console.log(lt,o,r,p.S.warp,p.S.blendOn,p.S.idx1,p.S.starOn); }
+  fs.writeFileSync(`${process.env.HOME}/tmp/claude/js_p2_${lt}.raw`,Buffer.concat([Buffer.from(pal),Buffer.from(out)])); console.log(lt,o,r,p.S.warp,p.S.blendOn,p.S.idx1,p.S.starOn); }

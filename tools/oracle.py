@@ -1,6 +1,7 @@
 """Oracle: run SAINT's own frame loop (from a DOSBox-X RAM snapshot) under Unicorn.
 Program offsets == emulator addresses (the snapshot is rebased so that PMODE's DS/CS base 0xb9c0 becomes 0).
 """
+import os
 import struct, sys
 from unicorn import *
 from unicorn.x86_const import *
@@ -69,4 +70,4 @@ if __name__=='__main__':
     o=Oracle(sys.argv[1],int(sys.argv[3])); from PIL import Image
     for i in range(int(sys.argv[2])):
         scr,pal=o.frame(); im=Image.frombytes('P',(320,200),scr); im.putpalette(bytes(min(255,v*4+(v>>4)) for v in pal))
-        im.save(f'/tmp/or_{i:03d}.png'); print(i,'order',struct.unpack('<H',bytes(o.mu.mem_read(0x12bf,2)))[0])
+        im.save(os.path.expanduser(f'~/tmp/claude/or_{i:03d}.png')); print(i,'order',struct.unpack('<H',bytes(o.mu.mem_read(0x12bf,2)))[0])

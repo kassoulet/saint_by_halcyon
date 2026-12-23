@@ -4,7 +4,7 @@ sys.path.insert(0,'.')
 from oracle import *
 o=Oracle(sys.argv[1],2); mu=o.mu; R=lambda a,n:bytes(mu.mem_read(a,n))
 I=lambda a:struct.unpack('<i',R(a,4))[0]; U=lambda a:struct.unpack('<I',R(a,4))[0]; F=lambda a:struct.unpack('<f',R(a,4))[0]; D=lambda a:struct.unpack('<d',R(a,8))[0]
-out='../site/assets/p2/'; os.makedirs(out,exist_ok=True); T='/tmp/p2test/'; os.makedirs(T,exist_ok=True)
+out='../site/assets/p2/'; os.makedirs(out,exist_ok=True); T=os.path.expanduser('~/tmp/claude/p2test/'); os.makedirs(T,exist_ok=True)
 tb=U(0x4670)
 for n,d in (('grid.f32',R(0x4c84,26*41*12)),('tex.bin',R(tb,65536)),('shade.bin',R(tb+0x10000,65536)),('keys.f32',R(0x2f3f0,1200)),('ease.i32',R(0x2dfb4,512)),
             ('palA.bin',R(0x2e7d4,768)),('palB.bin',R(0x2ead4,768)),('palC.bin',R(0x2edd4,768)),('overlay.bin',R(U(0x2f0d4),320*195))):

@@ -1,11 +1,11 @@
 import fs from 'fs'; import { PA } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/parts/pa.js';
-const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/pa/', T='/tmp/patest/';
+const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/pa/', T=process.env.HOME + '/tmp/claude/patest/';
 const b=n=>new Uint8Array(fs.readFileSync(A+n));
 const a={keys:new Float32Array(b('keys.f32').slice().buffer),tex:b('tex.bin'),shade:b('shade.bin'),palA:b('palA.bin'),palB:b('palB.bin'),filter:b('filter.bin'),sprites:b('sprites.bin'),sprTbl:b('sprite_tbl.bin'),obj:JSON.parse(fs.readFileSync(A+'objects.json'))};
 const s=JSON.parse(fs.readFileSync(T+'state.json')); const p=new PA(a); p.sp1={t:s.A.t,idx:s.A.i,count:680}; p.sp2={t:s.A.t2,idx:s.A.i2,count:680};
 const out=new Uint8Array(64000),pal=new Uint8Array(768); p.render(out,pal);
 const ref=fs.readFileSync(T+'stage_all.bin'); let d=0; for(let i=0;i<64000;i++) if(out[i]!==ref[i]) d++; console.log('A stage diff',d,'/64000');
-fs.writeFileSync('/tmp/pa_js.raw',out);
+fs.writeFileSync(process.env.HOME + '/tmp/claude/pa_js.raw',out);
 import { cullObjects, processObject, sortList } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/mesh.js';
 import { spline, lookAt } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/camera.js';
 const ch=spline(a.keys,{...p.sp1}), L=lookAt(ch), eye2=lookAt(spline(a.keys,{...p.sp2})).eye;
@@ -17,8 +17,8 @@ const list=[]; processObject(m,cam,L.eye,K,list,eye2); console.log('items',list.
 const idx=new Map(m.verts.map((v,i)=>[v,i])); let eI=0,eS=0,n=0,worst=null; const used=new Set(); for(const it of list) for(const v of [it.a,it.b,it.c]) used.add(v);
 for(const v of used){ const i=idx.get(v.m); if(i===undefined) continue; const g=s.verts[i]; n++; const e=Math.abs(v.I-g[4]); if(e>eI){eI=e;worst=[i,v.I,g[4]];} eS=Math.max(eS,Math.abs(v.sx-g[0]),Math.abs(v.sy-g[1])); }
 console.log('verts',n,'max I err',eI.toFixed(3),worst,'max screen err',eS.toFixed(4));
-const ref2=fs.readFileSync(T+'stage_all.bin'); const mk=new Uint8Array(64000); for(let i=0;i<64000;i++) if(out[i]!==ref2[i]) mk[i]=255; fs.writeFileSync('/tmp/pa_mask.raw',mk);
-const oc=JSON.parse(fs.readFileSync('/tmp/pa_calls.json'));
+const ref2=fs.readFileSync(T+'stage_all.bin'); const mk=new Uint8Array(64000); for(let i=0;i<64000;i++) if(out[i]!==ref2[i]) mk[i]=255; fs.writeFileSync(process.env.HOME + '/tmp/claude/pa_mask.raw',mk);
+const oc=JSON.parse(fs.readFileSync(process.env.HOME + '/tmp/claude/pa_calls.json'));
 import { clipPoly } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/mesh.js';
 const K2={...K,lightK:192}; m.hidden=0; const l2=[]; for(const f of m.faces) { delete f.lvl; } m.verts.forEach(()=>0);
 const m2={...m, faces:m.faces.map(f=>({...f}))}; cullObjects([m2],cam,K2); processObject(m2,cam,L.eye,K2,l2,eye2);

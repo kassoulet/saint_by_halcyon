@@ -1,8 +1,9 @@
+import os
 import sys; sys.path.insert(0,".")
 import struct,sys
 
 from oracle import *
-o=Oracle('/tmp/guest_100.bin'); mu=o.mu
+o=Oracle(os.path.expanduser('~/tmp/claude/guest_100.bin')); mu=o.mu
 hits={}
 def h(uc,a,sz,_): hits[a]=hits.get(a,0)+1
 for f in range(3):

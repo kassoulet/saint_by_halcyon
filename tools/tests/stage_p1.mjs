@@ -1,6 +1,6 @@
 import fs from 'fs'; import { renderTunnel } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/tunnel.js';
 import { cullObjects, processObject, sortList, clipTri, filterTri, rint, flareItems, drawFlare } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/mesh.js';
-const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/p1/', T='/tmp/p1test/';
+const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/p1/', T=process.env.HOME + '/tmp/claude/p1test/';
 const b=n=>new Uint8Array(fs.readFileSync(A+n)); const grid=new Float32Array(b('grid.f32').slice().buffer);
 const tex=b('tex.bin'),shade=b('shade.bin'),filter=b('filter.bin');
 const D=JSON.parse(fs.readFileSync(T+'objs_dump.json')), O=JSON.parse(fs.readFileSync(A+'objects.json')), s=JSON.parse(fs.readFileSync(T+'state2.json'));
@@ -14,4 +14,4 @@ const tb=b('sprite_tbl.bin'), dv=new DataView(tb.buffer,tb.byteOffset,tb.byteLen
 for(const it of sortList(list)){ if(it.kind==='flare'){drawFlare(out,it,S,K);continue;} const {a:Av,b:B,c:C,f}=it; const lvl=Math.min(255,Math.max(0,Math.trunc(f.lvl+Av.z*0.1)<<2));
   if(!(Av.code|B.code|C.code)) filterTri(out,filter,Av,B,C,lvl); else { const P=clipTri(Av,B,C); for(let i=1;i+1<P.length;i++) filterTri(out,filter,P[0],P[i],P[i+1],lvl); } }
 const ref=fs.readFileSync(T+'stage_all.bin'); let d=0; const mask=new Uint8Array(64000); for(let i=0;i<64000;i++) if(out[i]!==ref[i]){d++;mask[i]=1;}
-console.log('all diff',d,''); fs.writeFileSync('/tmp/diffmask.raw',mask);
+console.log('all diff',d,''); fs.writeFileSync(process.env.HOME + '/tmp/claude/diffmask.raw',mask);

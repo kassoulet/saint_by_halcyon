@@ -1,6 +1,6 @@
 import fs from 'fs'; import { cullObjects, processObject, sortList } from '/home/gautier/SynologyDrive/code/current/demos/saint/site/js/engine/mesh.js';
 const A='/home/gautier/SynologyDrive/code/current/demos/saint/site/assets/p1/';
-const D=JSON.parse(fs.readFileSync('/tmp/p1test/objs_dump.json')), O=JSON.parse(fs.readFileSync(A+'objects.json'));
+const D=JSON.parse(fs.readFileSync(process.env.HOME + '/tmp/claude/p1test/objs_dump.json')), O=JSON.parse(fs.readFileSync(A+'objects.json'));
 const objs=O.objs.map((o,k)=>({...o,rot:D.objs[k].rot,pos:D.objs[k].pos,faces:o.faces.map(f=>({...f}))}));
 const K={near:-0.1,far:-4000,w:320,h:200,zoom:D.zoom,zoomY:D.zoom*0.8333333333299999,k150c4:21000,k150c8:1e6};
 cullObjects(objs,D.M,K);
